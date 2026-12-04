@@ -1,0 +1,12 @@
+{
+  "name": "voxtext-ai",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vercel dev",
+    "start": "vercel dev"
+  },
+  "dependencies": {
+    "formidable": "^3.5.2"
+  }
+}

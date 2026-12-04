@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VOXTEXT AI — Ultimate Video to Text Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Background Glow Effects -->
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+
+  <!-- Navbar -->
+  <header class="navbar glass">
+    <div class="container nav-container">
+      <a href="#home" class="logo">
+        <span class="logo-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+            <line x1="12" y1="19" x2="12" y2="22"/>
+          </svg>
+        </span>
+        <span class="logo-text">VOXTEXT <span class="badge-ai">AI</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#features" class="nav-link">Features</a>
+        <a href="#how-it-works" class="nav-link">How It Works</a>
+        <a href="#about" class="nav-link">About</a>
+      </nav>
+
+      <div class="nav-actions">
+        <select id="uiLangSelect" class="ui-lang-select" aria-label="Interface Language" title="Platforma tili">
+          <option value="uz">🇺🇿 UZ</option>
+          <option value="en">🇬🇧 EN</option>
+          <option value="ru">🇷🇺 RU</option>
+        </select>
+
+        <button id="themeToggle" class="icon-btn" aria-label="Toggle Dark/Light Mode" title="Mavzuni o'zgartirish">
+          <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+          </svg>
+          <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+
+        <a href="#workspace" class="btn btn-primary btn-sm">Get Started</a>
+        <button id="mobileMenuBtn" class="icon-btn mobile-only" aria-label="Menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero & Workspace Section -->
+    <section id="home" class="hero-section">
+      <div class="container">
+        <div class="hero-header">
+          <div class="pill-badge">✨ Next-Gen Speech-to-Text AI Engine (UZ • EN • RU)</div>
+          <h1 class="hero-title">
+            Videodagi har bir so‘zni <span class="gradient-text">aniq va mukammal matnga</span> aylantiring
+          </h1>
+          <p class="hero-subtitle">
+            O‘zbek, Ingliz va Rus tillaridagi videolarni yuklang. Sun’iy intellekt gapiruvchilarni, tinish belgilarini va aniq vaqt belgilarini (timestamp) avtomatik shakllantiradi.
+          </p>
+        </div>
+
+        <!-- Main Workspace Card -->
+        <div id="workspace" class="workspace-grid">
+          <!-- Left Panel: Upload & Settings -->
+          <div class="card glass upload-panel">
+            <div class="card-header">
+              <h2>1. Video Yuklash & Sozlamalar</h2>
+              <span class="limit-tag">Max: 25MB / API cheklovi</span>
+            </div>
+
+            <!-- Drag & Drop Zone -->
+            <div id="dropZone" class="drop-zone" tabindex="0">
+              <input type="file" id="videoInput" accept="video/mp4,video/quicktime,video/webm,video/x-matroska,video/*" hidden />
+              <div class="drop-content" id="dropContent">
+                <div class="upload-icon-wrap">
+                  <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="17 8 12 3 7 8"/>
+                    <line x1="12" y1="3" x2="12" y2="15"/>
+                  </svg>
+                </div>
+                <h3>Videoni shu yerga tashlang yoki tanlang</h3>
+                <p>MP4, MOV, WEBM, MKV formatlari qo‘llab-quvvatlanadi</p>
+                <button type="button" id="browseBtn" class="btn btn-secondary">Kompyuterdan tanlash</button>
+              </div>
+            </div>
+
+            <!-- Video Preview & Metadata -->
+            <div id="previewBox" class="preview-box hidden">
+              <div class="video-wrapper">
+                <video id="videoPreview" controls playsinline></video>
+              </div>
+              <div class="file-meta">
+                <div class="meta-info">
+                  <strong id="fileName" class="file-name">video.mp4</strong>
+                  <div class="meta-badges">
+                    <span id="fileSize" class="meta-badge">0 MB</span>
+                    <span id="fileDuration" class="meta-badge">00:00</span>
+                    <span id="fileFormat" class="meta-badge">MP4</span>
+                  </div>
+                </div>
+                <div class="meta-actions">
+                  <button type="button" id="replaceVideoBtn" class="btn btn-ghost btn-sm" title="Boshqa video tanlash">Almashtirish</button>
+                  <button type="button" id="removeVideoBtn" class="btn btn-danger btn-sm" title="Videoni o'chirish">O‘chirish</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Language Detection Selector -->
+            <div class="control-group">
+              <label class="control-label">Video tilini tanlang</label>
+              <div class="lang-grid" id="transcriptionLangGroup">
+                <button type="button" class="lang-option active" data-lang="auto">
+                  <span class="lang-flag">🌐</span>
+                  <div>
+                    <strong>Automatic Detection</strong>
+                    <small>Tilni avtomatik aniqlash</small>
+                  </div>
+                </button>
+                <button type="button" class="lang-option" data-lang="uz">
+                  <span class="lang-flag">🇺🇿</span>
+                  <div>
+                    <strong>Uzbek</strong>
+                    <small>O‘zbek tili</small>
+                  </div>
+                </button>
+                <button type="button" class="lang-option" data-lang="en">
+                  <span class="lang-flag">🇬🇧</span>
+                  <div>
+                    <strong>English</strong>
+                    <small>Ingliz tili</small>
+                  </div>
+                </button>
+                <button type="button" class="lang-option" data-lang="ru">
+                  <span class="lang-flag">🇷🇺</span>
+                  <div>
+                    <strong>Russian</strong>
+                    <small>Rus tili</small>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            <!-- API Endpoint Configuration (Optional Custom Backend URL) -->
+            <details class="api-config">
+              <summary>⚙️ Backend API Sozlamalari (Xavfsiz ulanish)</summary>
+              <div class="api-config-body">
+                <label for="apiEndpointInput">Backend Transcribe Endpoint URL:</label>
+                <input type="text" id="apiEndpointInput" value="/api/transcribe" placeholder="https://your-domain.com/api/transcribe" />
+                <small>API kalitlari xavfsizlik uchun faqat server tomonida (.env) saqlanadi.</small>
+              </div>
+            </details>
+
+            <!-- Action Button & Progress -->
+            <button type="button" id="transcribeBtn" class="btn btn-primary btn-lg btn-block" disabled>
+              <span class="btn-spinner hidden" id="btnSpinner"></span>
+              <span id="transcribeBtnText">Transcribe Video</span>
+            </button>
+
+            <div id="progressContainer" class="progress-container hidden">
+              <div class="progress-header">
+                <span id="progressStatus">Audio ajratilmoqda...</span>
+                <span id="progressPercent">0%</span>
+              </div>
+              <div class="progress-bar-bg">
+                <div id="progressBarFill" class="progress-bar-fill"></div>
+              </div>
+            </div>
+
+            <!-- Error Alert Box -->
+            <div id="errorAlert" class="error-alert hidden" role="alert">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+              </svg>
+              <div id="errorMessage"></div>
+            </div>
+          </div>
+
+          <!-- Right Panel: Transcription Result -->
+          <div class="card glass result-panel">
+            <div class="card-header">
+              <div>
+                <h2>2. Transkripsiya Natijasi</h2>
+                <div class="result-meta" id="resultMeta">
+                  <span class="status-dot"></span> Tayyor holatda
+                </div>
+              </div>
+              <div class="detected-badge hidden" id="detectedLangBadge">
+                Aniqlangan til: <strong id="detectedLangText">—</strong>
+              </div>
+            </div>
+
+            <!-- Action Toolbar -->
+            <div class="toolbar">
+              <button type="button" id="copyAllBtn" class="tool-btn" disabled title="Barcha matnni nusxalash">
+                📋 Copy All
+              </button>
+              <button type="button" id="downloadTxtBtn" class="tool-btn" disabled title="TXT fayl yuklab olish">
+                📄 Download TXT
+              </button>
+              <button type="button" id="downloadSrtBtn" class="tool-btn" disabled title="SRT subtitr yuklab olish">
+                🎬 Download SRT
+              </button>
+              <button type="button" id="downloadVttBtn" class="tool-btn" disabled title="VTT subtitr yuklab olish">
+                🌐 Download VTT
+              </button>
+              <button type="button" id="selectAllBtn" class="tool-btn" disabled title="Matnni belgilash">
+                ☑️ Select All
+              </button>
+              <button type="button" id="editToggleBtn" class="tool-btn" disabled title="Matnni tahrirlash rejimi">
+                ✏️ Edit Text
+              </button>
+              <button type="button" id="clearTextBtn" class="tool-btn tool-btn-danger" disabled title="Matnni tozalash">
+                🗑️ Clear Text
+              </button>
+            </div>
+
+            <!-- View Switcher: Segmented (Timestamps + Speakers) vs Paragraph Mode -->
+            <div class="view-tabs">
+              <button type="button" class="view-tab active" data-view="segments">Vaqt belgilari & Gapiruvchilar</button>
+              <button type="button" class="view-tab" data-view="paragraph">Yaxlit Paragraf (Tahrirlash)</button>
+            </div>
+
+            <!-- Transcript Output Area -->
+            <div id="transcriptContainer" class="transcript-container">
+              <!-- Empty State -->
+              <div id="emptyState" class="empty-state">
+                <div class="empty-icon">🎙️</div>
+                <h3>Hali transkripsiya mavjud emas</h3>
+                <p>Chap paneldan video yuklang va <strong>"Transcribe Video"</strong> tugmasini bosing. Barcha gaplar va vaqt belgilari shu yerda paydo bo‘ladi.</p>
+              </div>
+
+              <!-- Structured Segments View -->
+              <div id="segmentsList" class="segments-list hidden"></div>
+
+              <!-- Editable Full Paragraph View -->
+              <textarea id="paragraphEditor" class="paragraph-editor hidden" placeholder="Transkripsiya matni shu yerda tahrirlanadi..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Upload History Section -->
+        <div class="card glass history-panel">
+          <div class="card-header">
+            <h2>🕒 So‘nggi Transkripsiyalar Tarixi (LocalStorage)</h2>
+            <button type="button" id="clearHistoryBtn" class="btn btn-ghost btn-sm">Tarixni tozalash</button>
+          </div>
+          <div id="historyList" class="history-list">
+            <p class="muted-text">Saqlangan transkripsiyalar hozircha yo‘q.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="pill-badge">Imkoniyatlar</span>
+          <h2>Nima uchun aynan VOXTEXT AI?</h2>
+        </div>
+        <div class="features-grid">
+          <div class="feature-card glass">
+            <div class="f-icon">🇺🇿</div>
+            <h3>O‘zbek, Ingliz va Rus tillari</h3>
+            <p>Sheva, aksent va murakkab terminlarni ham yuqori aniqlikda tushunuvchi ko‘p tilli AI modeli.</p>
+          </div>
+          <div class="feature-card glass">
+            <div class="f-icon">🗣️</div>
+            <h3>Speaker Diarization</h3>
+            <p>Suhbatda nechta odam qatnashganini avtomatik ajratadi (Speaker 1, Speaker 2) va har birining gapini alohida belgilaydi.</p>
+          </div>
+          <div class="feature-card glass">
+            <div class="f-icon">⏱️</div>
+            <h3>Aniq Timestamps & Subtitrlar</h3>
+            <p>Har bir jumla uchun millisekund aniqlikdagi vaqt belgilari hamda tayyor SRT va VTT subtitr eksporti.</p>
+          </div>
+          <div class="feature-card glass">
+            <div class="f-icon">🔒</div>
+            <h3>Xavfsiz Arxitektura</h3>
+            <p>Frontendda audio siqiladi, API kalitlar esa faqat shifrlangan serverless muhitda saqlanadi.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="pill-badge">Jarayon</span>
+          <h2>Qanday ishlaydi?</h2>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card glass">
+            <span class="step-num">01</span>
+            <h3>Videoni yuklang</h3>
+            <p>MP4, MOV yoki WEBM faylni sudrab tashlang. Tizim video davomiyligi va hajmini tekshiradi.</p>
+          </div>
+          <div class="step-card glass">
+            <span class="step-num">02</span>
+            <h3>Audio ajratish va AI tahlil</h3>
+            <p>Brauzer videodan audio oqimni ajratib oladi va xavfsiz AI Speech-to-Text serveriga yuboradi.</p>
+          </div>
+          <div class="step-card glass">
+            <span class="step-num">03</span>
+            <h3>Tahrirlang va yuklab oling</h3>
+            <p>Tinish belgilari qo‘yilgan tayyor matnni tahrirlang, nusxalang yoki TXT/SRT/VTT formatda saqlang.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="about-card glass">
+          <h2>VOXTEXT AI haqida</h2>
+          <p>
+            VOXTEXT AI — jurnalistlar, kontent yaratuvchilar, talabalar va biznes vakillari uchun yaratilgan professional nutqni matnga aylantirish ekotizimi. Platforma real vaqtda haqiqiy Speech-to-Text neyron tarmoqlari bilan ishlaydi va hech qachon soxta ma'lumot yaratmaydi.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>© 2026 VOXTEXT AI. Barcha huquqlar himoyalangan.</p>
+      <p class="muted-text">Powered by Secure Speech-to-Text AI Architecture</p>
+    </div>
+  </footer>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
